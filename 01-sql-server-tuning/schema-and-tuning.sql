@@ -129,12 +129,3 @@ BEGIN
     ORDER BY a.County, p.Status;
 END;
 GO
-
--- Tuning notes (talk through these in the interview):
--- 1. Check the actual execution plan: seek vs. scan, logical reads.
--- 2. The index is narrow and covers the report columns; avoid
---    adding every column — that bloats the index and slows writes.
--- 3. Use TRY/CATCH + logging in production procs; add
---    parameter validation (e.g. @EndDate > @StartDate).
--- 4. For large tables, consider filtered indexes per Status,
---    and partition / archive old SubmittedDate rows.
