@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your permit application — Demo</title>
+<style>
+  :root { --text: #1a1a1a; --bg: #ffffff; --accent: #005a9c; --focus: #b40000; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0; }
+  header, main, footer { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  label { display: block; font-weight: 700; margin-top: 1rem; }
+  input, select, button { font: inherit; padding: 0.5rem; margin-top: 0.25rem; }
+  input, select { width: 100%; border: 2px solid #595959; border-radius: 4px; }
+  button { background: var(--accent); color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  .error { color: #8b0000; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { border: 1px solid #595959; padding: 0.5rem; text-align: left; }
+  th { background: #f0f0f0; }
+  .skip-link { position: absolute; left: -999px; }
+  .skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <h1>Check your permit application</h1>
+  <p>Demo page — synthetic data only. WCAG 2.1 AA sample.</p>
+  <nav aria-label="Main"><a href="#lookup">Application lookup</a> · <a href="#help">Help</a></nav>
+</header>
+<main id="main">
+  <h2 id="lookup">Application lookup</h2>
+  <form id="lookup-form" novalidate>
+    <label for="app-id">Application ID</label>
+    <input id="app-id" name="app-id" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="app-id-hint app-id-error">
+    <p id="app-id-hint">Enter the ID from your confirmation, for example 1024.</p>
+    <p id="app-id-error" class="error" role="alert" hidden></p>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">Any status</option>
+      <option>Submitted</option><option>InReview</option><option>Approved</option><option>Denied</option>
+    </select>
+    <button type="submit">Check status</button>
+  </form>
+
+  <div id="results" aria-live="polite">
+    <h2>Results</h2>
+    <p id="results-text">No lookup yet. Results will appear here as text, not colour alone.</p>
+    <table>
+      <caption>Permit applications</caption>
+      <thead><tr><th scope="col">Application</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead>
+      <tbody>
+        <tr><td>1024</td><td>Building</td><td>InReview</td><td>2 Nov 2026</td></tr>
+        <tr><td>1025</td><td>Electrical</td><td>Submitted</td><td>20 Nov 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="help">Help</h2>
+  <p>If you cannot use a mouse, use Tab to move, Enter to submit, and Escape to leave a field. All information on this page is available as text.</p>
+</main>
+<footer><p>Demo only — no real applications are shown.</p></footer>
+<script>
+  // Minimal demo logic: validate, announce the result, do not rely on colour alone.
+  document.getElementById('lookup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = document.getElementById('app-id');
+    var err = document.getElementById('app-id-error');
+    var text = document.getElementById('results-text');
+    if (!id.value.trim()) {
+      err.textContent = 'Enter an Application ID. It is the number from your confirmation.';
+      err.hidden = false; id.focus(); return;
+    }
+    err.hidden = true;
+    text.textContent = 'Showing results for application ' + id.value.trim() + '. Status: InReview.';
+  });
+</script>
+</body>
+</html>
