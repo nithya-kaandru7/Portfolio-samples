@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SSRS report definition — synthetic demo data only.
+     Data source: SQL Server (IowaDemo). Dataset: dbo.usp_GetApplicationSummaryByCounty
+     Parameters: StartDate, EndDate. Grouping: County, then Status. -->
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <ReportParameters>
+    <ReportParameter Name="StartDate"><DataType>DateTime</DataType><DefaultValue><Values><Value>=DateSerial(Year(Today()), Month(Today()), 1)</Value></Values></DefaultValue><Prompt>Start date</Prompt></ReportParameter>
+    <ReportParameter Name="EndDate"><DataType>DateTime</DataType><DefaultValue><Values><Value>=DateAdd("m", 1, DateSerial(Year(Today()), Month(Today()), 1))</Value></Values></DefaultValue><Prompt>End date (exclusive)</Prompt></ReportParameter>
+  </ReportParameters>
+  <DataSources>
+    <DataSource Name="IowaDemo"><ConnectionProperties><DataProvider>SQL</DataProvider><ConnectString>Data Source=localhost;Initial Catalog=IowaDemo</ConnectString></ConnectionProperties></DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="ApplicationSummary">
+      <Query><DataSourceName>IowaDemo</DataSourceName><CommandType>StoredProcedure</CommandType><CommandText>dbo.usp_GetApplicationSummaryByCounty</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@StartDate"><Value>=Parameters!StartDate.Value</Value></QueryParameter>
+          <QueryParameter Name="@EndDate"><Value>=Parameters!EndDate.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="County"><DataField>County</DataField></Field>
+        <Field Name="Status"><DataField>Status</DataField></Field>
+        <Field Name="ApplicationCount"><DataField>ApplicationCount</DataField></Field>
+        <Field Name="TotalFees"><DataField>TotalFees</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections><ReportSection><Body><Height>2in</Height>
+    <ReportItems>
+      <Textbox Name="Title"><Value>Permit Applications by County and Status</Value><Style><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style><Top>0.1in</Top><Left>0.1in</Left><Width>6in</Width><Height>0.3in</Height></Textbox>
+      <!-- Table: County (group) / Status / Count / Total Fees, with group subtotals and a grand total.
+           In Report Builder, add a Tablix bound to ApplicationSummary, group on County, then Status,
+           with SUM(ApplicationCount) and SUM(TotalFees) in the group footer and report footer.
+           Set RepeatOnNewPage = True on the header row. -->
+    </ReportItems>
+  </Body></ReportSection></ReportSections>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
