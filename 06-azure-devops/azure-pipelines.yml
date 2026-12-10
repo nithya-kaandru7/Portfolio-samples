@@ -1,0 +1,33 @@
+# Azure DevOps CI/CD — sample pipeline
+# Build, test, and publish the .NET API in folder 05.
+# Secrets / connection strings come from pipeline variables, never from code.
+trigger:
+  - main
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  dotnetVersion: '8.0.x'
+
+steps:
+  - task: UseDotNet@2
+    displayName: 'Use .NET $(dotnetVersion)'
+    inputs:
+      version: '$(dotnetVersion)'
+
+  - script: dotnet restore
+    displayName: 'Restore'
+
+  - script: dotnet build --configuration $(buildConfiguration) --no-restore
+    displayName: 'Build'
+
+  - script: dotnet test --configuration $(buildConfiguration) --no-build
+    displayName: 'Test'
+
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish artifact'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+      ArtifactName: 'drop'
